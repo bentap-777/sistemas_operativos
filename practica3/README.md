@@ -94,3 +94,6 @@ El enunciado pide demostrar la ejecución, responder a las preguntas del
 profesor sobre el código y entregar una memoria que explique cómo se ha
 resuelto, junto con los códigos fuente de los dos algoritmos. La
 representación gráfica del resultado se valora especialmente (2 puntos).
+
+## Aclaraciones
+- He usado Claude para redactar los README de esta práctica.
