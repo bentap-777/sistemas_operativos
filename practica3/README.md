@@ -11,15 +11,14 @@ dos algoritmos de asignación que se eligen en un menú: **peor hueco** o
 
 | Archivo | Contenido | Explicación |
 |---|---|---|
-| `gestormemoria.c` | Código fuente | Contiene los dos algoritmos, el menú y la generación de los resultados. |
+| `gestormemoria.c` | Código fuente | Contiene los dos algoritmos, el menú, el dibujo de la memoria y la escritura de `particiones.txt`. |
 | `SO.txt` | Archivo de entrada | Archivo de prueba del profesor: 18 procesos en dos tandas. |
 | `particiones.txt` | Resultado en texto | Estado de la memoria en cada entrada o salida de procesos, con el formato del enunciado. |
-| `particiones.html` | Resultado gráfico | El mismo resultado dibujado: una barra de memoria por instante. Se abre en el navegador. |
 | `esperado_peor.txt`, `esperado_mejor.txt` | Solución esperada | Lo que tiene que dar el programa con cada algoritmo, calculado a mano. |
 | `grafico.xlsx` | Solución a mano | Mapa de la memoria en cada instante para los dos algoritmos y comparación del instante 170. |
 
-`particiones.txt` y `particiones.html` se sobrescriben en cada ejecución. Los
-que hay en el repositorio son los de peor hueco.
+`particiones.txt` se sobrescribe en cada ejecución. El que hay en el
+repositorio es el de peor hueco.
 
 ## Formato de entrada y salida
 
@@ -51,9 +50,10 @@ tamaño:
 - En cada instante primero salen los procesos que terminan y después entran
   los que llegan.
 - Si un proceso no cabe, espera en una cola FIFO hasta que se libere memoria.
-  Si pide más de 2000, se descarta.
-- Además de los archivos, el programa dibuja en la terminal, con colores, el
-  mapa de la memoria en cada instante.
+  Si pide más de 2000, se ignora al leer el archivo porque no cabría nunca.
+- Por pantalla se muestra qué procesos entran y salen en cada instante y se
+  dibuja la memoria: cada casilla son 100, la barra `|` marca dónde empieza
+  cada trozo y los huecos salen con puntos.
 
 Con `SO.txt` los dos algoritmos coinciden hasta el instante 160. En el 170
 salen PE1 y PE2 a la vez y quedan dos huecos, de 800 y de 300: P4 (300) va al
@@ -68,8 +68,8 @@ gcc -Wall -Wextra gestormemoria.c -o gestormemoria
 ./gestormemoria SO.txt
 ```
 
-El menú ofrece `1` peor hueco, `2` mejor hueco y `3` salir. Si no se indica el
-archivo, el programa lo pide por teclado.
+El menú ofrece `1` peor hueco, `2` mejor hueco y `3` salir. El archivo de procesos
+se indica siempre al ejecutar el programa.
 
 ## Comprobación
 
@@ -85,8 +85,7 @@ diff particiones.txt esperado_mejor.txt && echo "MEJOR HUECO: IDENTICO"
 ## Requisitos
 
 - Linux o Unix y un compilador C como `gcc`.
-- Un navegador para abrir `particiones.html`, y Excel o LibreOffice para la
-  solución a mano.
+- Excel o LibreOffice para abrir la solución a mano (`grafico.xlsx`).
 
 ## Entrega y evaluación
 
