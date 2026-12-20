@@ -16,7 +16,7 @@ dos algoritmos de asignación que se eligen en un menú: **peor hueco** o
 | `particiones.txt` | Resultado en texto | Estado de la memoria en cada entrada o salida de procesos, con el formato del enunciado. |
 | `particiones.html` | Resultado gráfico | El mismo resultado dibujado: una barra de memoria por instante. Se abre en el navegador. |
 | `esperado_peor.txt`, `esperado_mejor.txt` | Solución esperada | Lo que tiene que dar el programa con cada algoritmo, calculado a mano. |
-| `Solucion_a_mano_Practica3.xlsx` | Solución a mano | Mapa de la memoria en cada instante para los dos algoritmos y comparación del instante 170. |
+| `grafico.xlsx` | Solución a mano | Mapa de la memoria en cada instante para los dos algoritmos y comparación del instante 170. |
 
 `particiones.txt` y `particiones.html` se sobrescriben en cada ejecución. Los
 que hay en el repositorio son los de peor hueco.
